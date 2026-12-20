@@ -30,6 +30,7 @@
     padding: 0;
     box-sizing: border-box;
     text-decoration: none;
+    font-family: 'Outfit', 'Roboto', sans-serif;
 }
 
 html {
@@ -74,7 +75,6 @@ header {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
     backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     box-shadow:
         0 12px 32px var(--glass-shadow),
         inset 0 1px 0 var(--glass-highlight);
@@ -222,6 +222,124 @@ header .menu a.cta:hover {
     margin-top: 100px;
 }
 
+footer {
+    width: 100%;
+    max-width: 1024px;
+    margin-top: auto;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    box-shadow:
+        0 12px 32px var(--glass-shadow),
+        inset 0 1px 0 var(--glass-highlight);
+    border-radius: 18px;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+footer .footer-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+footer .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-primary);
+}
+
+footer .footer-brand img {
+    width: 48px;
+    height: auto;
+    flex-shrink: 0;
+    opacity: 0.9;
+}
+
+footer .footer-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+footer .footer-title {
+    font-family: 'Outfit', 'Roboto', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+    line-height: 1.1;
+}
+
+footer .footer-subtitle {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--text-secondary);
+    line-height: 1.25;
+}
+
+footer .footer-social {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+footer .footer-social a {
+    color: var(--text-nav);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.45);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+footer .footer-social a:hover {
+    color: var(--text-primary);
+    background: var(--glass-bg-hover);
+    border-color: #ffffff;
+    transform: translateY(-1px);
+}
+
+footer .footer-social a:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+footer .footer-mid {
+    border-top: 1px solid var(--divider);
+    border-bottom: 1px solid var(--divider);
+    padding: 16px 0;
+}
+
+footer .footer-disclaimer {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+}
+
+footer .footer-disclaimer strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+footer .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
 @media (max-width: 768px) {
     header {
         flex-wrap: wrap;
@@ -304,6 +422,46 @@ header .menu a.cta:hover {
     .space {
         margin-top: 80px;
     }
+
+    footer {
+        padding: 20px 18px;
+        border-radius: 16px;
+        gap: 16px;
+    }
+
+    footer .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    footer .footer-brand img {
+        width: 40px;
+    }
+
+    footer .footer-title {
+        font-size: 18px;
+    }
+
+    footer .footer-subtitle {
+        font-size: 12px;
+    }
+
+    footer .footer-social {
+        width: 100%;
+    }
+
+    footer .footer-social a {
+        flex: 1;
+        text-align: center;
+    }
+
+    footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        font-size: 13px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -315,7 +473,8 @@ header .menu a.cta:hover {
     header .menu .menu-inner,
     header .menu-toggle,
     header .menu-toggle span,
-    header .menu a {
+    header .menu a,
+    footer .footer-social a {
         transition: none;
     }
 }

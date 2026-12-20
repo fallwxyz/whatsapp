@@ -67,7 +67,33 @@ const html = `<header>
                 <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             </form>
         </div>
-    </section>`;
+    </section>
+
+    <footer>
+            <div class="footer-top">
+                <a class="footer-brand" href="/">
+                    <img src="/assets/images/fumwa-black-tr.png" alt="Logo FUMTECH">
+                    <div class="footer-brand-text">
+                        <p class="footer-title">FUMTECH</p>
+                        <p class="footer-subtitle">WhatsApp API Unofficial</p>
+                    </div>
+                </a>
+                <nav class="footer-social" aria-label="Media sosial">
+                    <a href="https://www.tiktok.com/@fdecertainity" target="_blank" rel="noopener noreferrer">TikTok</a>
+                    <a href="https://www.instagram.com/fall_dhfnnn" target="_blank" rel="noopener noreferrer">Instagram</a>
+                </nav>
+            </div>
+            <div class="footer-mid">
+                <p class="footer-disclaimer">
+                    <strong>DISCLAIMER:</strong> <strong>FUMWA</strong> tidak menjamin akun WhatsApp pengguna akan selalu
+                    aman dari pembatasan atau pemblokiran akibat penggunaan Unofficial WhatsApp API. Gunakan dengan bijak.
+                </p>
+            </div>
+            <div class="footer-bottom">
+                <p>Dibuat oleh Finurmine dan komunitas FUMTECH</p>
+                <p>© 2026 FUMTECH</p>
+            </div>
+        </footer>`;
 
 export default function Page() {
   return (
