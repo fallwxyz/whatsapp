@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "FUMTECH — WhatsApp API",
+  title: "FUMWA — WhatsApp API",
   description: "Kirim pesan, OTP, dan invoice via WhatsApp API dengan mudah dan gratis.",
 };
 

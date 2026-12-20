@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import "../styles/docs.css";
 
 export const metadata: Metadata = {
-  title: "Dokumentasi API - FUMTECH WhatsApp API",
-  description: "Panduan integrasi dan dokumentasi endpoint WhatsApp API FUMTECH.",
+  title: "Dokumentasi API - FUMWA WhatsApp API",
+  description: "Panduan integrasi dan dokumentasi endpoint WhatsApp API FUMWA.",
 };
 
 const html = `<header>
         <a class="logo" href="/">
             <img src="/assets/images/fumwa-black-tr.png" alt="fumwa-logo">
             <div class="text">
-                <p id="title">FUMTECH</p>
-                <p id="sub-title">WhatsApp API</p>
+                <p id="title">FUMWA</p>
+                <p id="sub-title">WhatsApp API Unofficial</p>
             </div>
         </a>
         <button type="button" class="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-menu">
@@ -90,7 +90,7 @@ const html = `<header>
                     </div>
                     <h1>Dokumentasi API</h1>
                     <p class="doc-lead">
-                        Template panduan integrasi WhatsApp API FUMTECH. Seluruh URL, parameter, dan contoh response di halaman ini bersifat <strong>dummy</strong> agar mudah kamu sesuaikan nanti.
+                        Template panduan integrasi WhatsApp API FUMWA. Seluruh URL, parameter, dan contoh response di halaman ini bersifat <strong>dummy</strong> agar mudah kamu sesuaikan nanti.
                     </p>
                     <div class="quick-grid">
                         <div class="quick-item">
@@ -489,9 +489,9 @@ echo $response;</code></pre>
     <footer>
         <div class="footer-top">
             <a class="footer-brand" href="/">
-                <img src="/assets/images/fumwa-black-tr.png" alt="Logo FUMTECH">
+                <img src="/assets/images/fumwa-black-tr.png" alt="Logo FUMWA">
                 <div class="footer-brand-text">
-                    <p class="footer-title">FUMTECH</p>
+                    <p class="footer-title">FUMWA</p>
                     <p class="footer-subtitle">WhatsApp API Unofficial</p>
                 </div>
             </a>
@@ -507,8 +507,8 @@ echo $response;</code></pre>
             </p>
         </div>
         <div class="footer-bottom">
-            <p>Dibuat oleh Finurmine dan komunitas FUMTECH</p>
-            <p>© 2026 FUMTECH</p>
+            <p>Dibuat oleh Finurmine dan komunitas FUMWA</p>
+            <p>© 2026 FUMWA</p>
         </div>
     </footer>`;
 

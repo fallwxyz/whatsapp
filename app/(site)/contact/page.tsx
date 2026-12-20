@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "../styles/contact.css";
 
 export const metadata: Metadata = {
-  title: "Hubungi Kami - FUMTECH WhatsApp API",
+  title: "Hubungi Kami - FUMWA WhatsApp API",
   description: "Hubungi kami untuk konsultasi integrasi dan bantuan teknis WhatsApp API.",
 };
 
@@ -10,8 +10,8 @@ const html = `<header>
         <a class="logo" href="/">
             <img src="/assets/images/fumwa-black-tr.png" alt="fumwa-logo">
             <div class="text">
-                <p id="title">FUMTECH</p>
-                <p id="sub-title">WhatsApp API</p>
+                <p id="title">FUMWA</p>
+                <p id="sub-title">WhatsApp API Unofficial</p>
             </div>
         </a>
         <button type="button" class="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false"
@@ -72,9 +72,9 @@ const html = `<header>
     <footer>
             <div class="footer-top">
                 <a class="footer-brand" href="/">
-                    <img src="/assets/images/fumwa-black-tr.png" alt="Logo FUMTECH">
+                    <img src="/assets/images/fumwa-black-tr.png" alt="Logo FUMWA">
                     <div class="footer-brand-text">
-                        <p class="footer-title">FUMTECH</p>
+                        <p class="footer-title">FUMWA</p>
                         <p class="footer-subtitle">WhatsApp API Unofficial</p>
                     </div>
                 </a>
@@ -90,8 +90,8 @@ const html = `<header>
                 </p>
             </div>
             <div class="footer-bottom">
-                <p>Dibuat oleh Finurmine dan komunitas FUMTECH</p>
-                <p>© 2026 FUMTECH</p>
+                <p>Dibuat oleh Finurmine dan komunitas FUMWA</p>
+                <p>© 2026 FUMWA</p>
             </div>
         </footer>`;
 

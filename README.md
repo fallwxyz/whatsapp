@@ -1,6 +1,6 @@
-# FUMTECH — WhatsApp API (Next.js di Vercel)
+# FUMWA — WhatsApp API (Next.js di Vercel)
 
-Website FUMTECH + penerima webhook WhatsApp dalam satu project Next.js. Website statis sudah dikonversi jadi halaman App Router, dan fitur webhook tetap berjalan.
+Website FUMWA + penerima webhook WhatsApp dalam satu project Next.js. Website statis sudah dikonversi jadi halaman App Router, dan fitur webhook tetap berjalan.
 
 ## Halaman
 
