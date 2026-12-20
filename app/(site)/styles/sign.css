@@ -1,0 +1,487 @@
+.sign {
+    width: 100%;
+    max-width: 1024px;
+    padding: 16px 0 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.sign-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+        0 12px 32px var(--glass-shadow),
+        inset 0 1px 0 var(--glass-highlight);
+    border-radius: 22px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    animation: cardFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.sign-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    align-items: center;
+}
+
+.sign-eyebrow {
+    display: inline-flex;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--glass-border);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-nav);
+}
+
+.sign-head h1 {
+    font-family: 'Outfit', 'Roboto', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.sign-head p#sign-subtitle {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.sign-head.is-switching h1,
+.sign-head.is-switching p#sign-subtitle {
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+/* Segmented tabs with sliding indicator */
+.sign-tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 4px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.42);
+    border: 1px solid var(--glass-border);
+}
+
+.tab-indicator {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    height: calc(100% - 8px);
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent-start) 0%, var(--accent-end) 100%);
+    box-shadow: 0 4px 12px var(--accent-shadow);
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.sign-card[data-mode="register"] .tab-indicator {
+    transform: translateX(100%);
+}
+
+.sign-tab {
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-nav);
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.sign-tab.is-active {
+    color: #ffffff;
+}
+
+.sign-tab:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* Animated panel container */
+.sign-panels {
+    position: relative;
+    overflow: hidden;
+    margin: -6px -10px -18px;
+    transition: height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sign-form {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 6px 10px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease,
+        visibility 0.38s ease;
+}
+
+#panel-login {
+    transform: translateX(0px);
+}
+
+#panel-register {
+    transform: translateX(0px);
+}
+
+.sign-form.is-active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+/* Form fields */
+.sign-form .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.sign-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sign-form label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-nav);
+}
+
+.sign-form label .req {
+    color: #be123c;
+    font-weight: 600;
+}
+
+.sign-form label .opt {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.field-hint {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.sign-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.58);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.4;
+    outline: none;
+    transition:
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.input-wrap input {
+    padding-right: 44px;
+}
+
+.sign-form input::placeholder {
+    color: rgba(92, 70, 105, 0.65);
+}
+
+.sign-form input:hover {
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.sign-form input:focus {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 3px rgba(109, 74, 255, 0.16);
+}
+
+.sign-form input.is-match {
+    border-color: #16a34a;
+    background: rgba(240, 253, 244, 0.85);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+.sign-form input.is-mismatch {
+    border-color: #e11d48;
+    background: rgba(255, 241, 242, 0.85);
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
+}
+
+.sign-form input.is-shake {
+    animation: fieldShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes fieldShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+/* Password visibility button */
+.toggle-password {
+    position: absolute;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.toggle-password:hover {
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--text-primary);
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+}
+
+.toggle-password svg {
+    width: 18px;
+    height: 18px;
+}
+
+.toggle-password .icon-eye-off {
+    display: none;
+}
+
+.toggle-password.is-visible .icon-eye {
+    display: none;
+}
+
+.toggle-password.is-visible .icon-eye-off {
+    display: block;
+}
+
+/* Animated password match indicator */
+.password-match {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 22px;
+    padding: 0 2px;
+    font-size: 12.5px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+        opacity 0.24s ease,
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.2s ease;
+}
+
+.password-match.is-match,
+.password-match.is-mismatch {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.password-match .match-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    flex-shrink: 0;
+    transform: scale(0.5);
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+}
+
+.password-match.is-match {
+    color: #15803d;
+}
+
+.password-match.is-match .match-icon {
+    background: #16a34a;
+    transform: scale(1);
+    animation: badgePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.password-match.is-match .match-icon::before {
+    content: "✓";
+}
+
+.password-match.is-mismatch {
+    color: #be123c;
+}
+
+.password-match.is-mismatch .match-icon {
+    background: #e11d48;
+    transform: scale(1);
+    animation: badgePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.password-match.is-mismatch .match-icon::before {
+    content: "✕";
+}
+
+@keyframes badgePop {
+    0% { transform: scale(0.4) rotate(-18deg); }
+    70% { transform: scale(1.15) rotate(4deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
+/* Submit & switch */
+.sign-form .submit-btn {
+    width: 100%;
+    margin-top: 4px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-start) 0%, var(--accent-end) 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px var(--accent-shadow);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.sign-form .submit-btn:hover {
+    background: linear-gradient(135deg, var(--accent-start-hover) 0%, var(--accent-end-hover) 100%);
+    box-shadow: 0 6px 18px rgba(45, 20, 64, 0.3);
+    transform: translateY(-1px);
+}
+
+.sign-form .submit-btn:active {
+    transform: translateY(0);
+}
+
+.sign-form .submit-btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.sign-form .form-status {
+    min-height: 1.2em;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--text-nav);
+}
+
+.sign-form .form-status.is-error {
+    color: #9f1239;
+}
+
+.sign-form .form-status.is-success {
+    color: #166534;
+}
+
+.sign-switch {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.link-btn {
+    border: none;
+    background: transparent;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+}
+
+.link-btn:hover {
+    color: var(--focus-ring);
+}
+
+@media (max-width: 480px) {
+    .sign {
+        padding: 8px 0 28px;
+    }
+
+    .sign-card {
+        padding: 24px 18px;
+        border-radius: 18px;
+        gap: 18px;
+    }
+
+    .sign-head h1 {
+        font-size: 24px;
+    }
+
+    .sign-head p#sign-subtitle {
+        font-size: 13.5px;
+    }
+
+    .sign-form .form-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}

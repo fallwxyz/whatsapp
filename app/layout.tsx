@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Webhook Inbox — WhatsApp",
-  description: "Terima, simpan, dan lihat webhook secara real-time.",
+  title: "FUMTECH — WhatsApp API",
+  description: "Kirim pesan, OTP, dan invoice via WhatsApp API dengan mudah dan gratis.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

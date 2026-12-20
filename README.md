@@ -1,11 +1,23 @@
-# Webhook Inbox (WhatsApp)
+# FUMTECH — WhatsApp API (Next.js di Vercel)
 
-Penerima webhook + halaman monitoring modern. Setiap webhook yang masuk disimpan lalu bisa dilihat langsung di **`/webhook/result`**.
+Website FUMTECH + penerima webhook WhatsApp dalam satu project Next.js. Website statis sudah dikonversi jadi halaman App Router, dan fitur webhook tetap berjalan.
+
+## Halaman
+
+| URL | Isi |
+|---|---|
+| `/` | Beranda (dari `index.html`) |
+| `/contact` | Formulir hubungi kami (dari `contact.html`) |
+| `/docs` | Dokumentasi API (dari `docs.html`) |
+| `/sign` | Masuk / daftar akun (dari `sign.html`) |
+| `/webhook/result` | Dashboard monitoring webhook |
+
+Aset website (gambar & JavaScript) ada di `public/assets/`, CSS ada di `app/(site)/styles/`.
+
+## API webhook
 
 - `POST /api/webhook` — menerima webhook (dengan verifikasi `X-Webhook-Signature`)
-- `GET /api/webhook/result` — API baca event (dipakai halaman)
-- `/webhook/result` — dashboard event + detail `event` dan `data`
-- `/` — redirect ke `/webhook/result`
+- `GET /api/webhook/result` — API baca event (dipakai dashboard)
 
 ## Menjalankan lokal
 
@@ -15,7 +27,7 @@ cp .env.example .env.local   # PowerShell: Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Buka http://localhost:3000/webhook/result
+Buka http://localhost:3000 untuk website, atau http://localhost:3000/webhook/result untuk dashboard.
 
 ## Konfigurasi
 
@@ -51,8 +63,9 @@ Lalu:
 2. Framework terdeteksi sebagai **Next.js** — biarkan default.
 3. Tambahkan Environment Variables (lihat tabel di atas), terutama `WEBHOOK_SECRET`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`.
 4. Klik **Deploy**.
-5. URL webhook: `https://<project>.vercel.app/api/webhook`
-6. Halaman hasil: `https://<project>.vercel.app/webhook/result`
+5. Website: `https://<project>.vercel.app/` (halaman `/contact`, `/docs`, `/sign`)
+6. URL webhook: `https://<project>.vercel.app/api/webhook`
+7. Halaman hasil: `https://<project>.vercel.app/webhook/result`
 
 ### Opsi B — Vercel CLI
 
